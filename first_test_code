@@ -1,0 +1,28 @@
+// DOWNLOAD FAST LEDS LIBRARY
+// TOOL -> MANAGE LIBRARYS -> SEARCH FASTLED by Daniel Garcia AND INSTALL
+
+#include <FastLED.h>
+
+#define DATA_PIN 6
+#define NUM_LEDS 125
+#define LED_TYPE WS2812B
+#define COLOR_ORDER GRB
+
+CRGB leds[NUM_LEDS];
+
+void setup() {
+  FastLED.addLeds<LED_TYPE, DATA_PIN, COLOR_ORDER>(leds, NUM_LEDS);
+  FastLED.setBrightness(50);
+}
+
+void loop() {
+  // Turn all LEDs red
+  fill_solid(leds, NUM_LEDS, CRGB::Blue);
+  FastLED.show();
+  delay(500);
+
+  // Turn all LEDs off
+  fill_solid(leds, NUM_LEDS, CRGB::Black);
+  FastLED.show();
+  delay(500);
+}
